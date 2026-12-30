@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELECTRIC LEARNING BY พี่ตี๋ ELECTRO | Circuit Analysis 1</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt, Kanit & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Kanit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF1F5',
+              100: '#FCE7F3',
+              200: '#FBCFE8',
+              300: '#F9A8D4',
+              400: '#F472B6',
+              500: '#EC4899',
+              700: '#BE185D',
+            },
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF1F5;
+      background-image: radial-gradient(#F9A8D4 1.15px, transparent 1.15px);
+      background-size: 22px 22px;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Rose Pink & Deep Navy Range Sliders */
+    input[type="range"].rose-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #FCE7F3;
+      border: 1px solid #FBCFE8;
+      outline: none;
+    }
+    input[type="range"].rose-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #EC4899;
+      border: 3px solid #1E293B;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(190, 24, 93, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].rose-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].rose-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #EC4899;
+      border: 3px solid #1E293B;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(190, 24, 93, 0.35);
+    }
+
+    /* Smooth Accordion Transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Tactile Button */
+    .btn-tactile {
+      transition: all 0.16s ease;
+    }
+    .btn-tactile:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1. Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blush-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Custom Inline SVG Circuit-Trace Logo ("EL") -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-blush-50 border border-blush-200 flex items-center justify-center shadow-sm group-hover:border-blush-500 transition">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EL Circuit Logo">
+            <!-- Outer trace ring -->
+            <rect x="4" y="4" width="56" height="56" rx="14" stroke="#FBCFE8" stroke-width="2" fill="#FFFFFF"/>
+            <!-- Circuit traces in Rose Pink -->
+            <path d="M12 18H18M12 32H18M12 46H18M46 46H52" stroke="#EC4899" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="11" cy="18" r="2.2" fill="#BE185D"/>
+            <circle cx="11" cy="32" r="2.2" fill="#BE185D"/>
+            <circle cx="11" cy="46" r="2.2" fill="#BE185D"/>
+            <circle cx="53" cy="46" r="2.2" fill="#EC4899"/>
+            <!-- Letter E in Deep Navy -->
+            <path d="M30 18H18V46H30M18 32H28" stroke="#1E293B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Letter L in Rose Pink -->
+            <path d="M37 18V46H48" stroke="#BE185D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Small spark dot -->
+            <circle cx="48" cy="18" r="3" fill="#EC4899"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base text-navy-800 tracking-wide leading-tight">
+            ELECTRIC LEARNING <span class="text-blush-700">BY พี่ตี๋ ELECTRO</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium">
+            Circuit Analysis 1 • Soft Pink Academic Edition
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-navy-800">
+        <a href="#lessons" class="hover:text-blush-700 transition">10 บทเรียน</a>
+        <a href="#simulator" class="hover:text-blush-700 transition">DC Circuit Simulator</a>
+        <a href="#missions" class="hover:text-blush-700 transition">ภารกิจฝึกทักษะ</a>
+        <a href="#simulator" class="btn-tactile bg-navy-800 hover:bg-blush-700 text-white px-4 py-2 rounded-xl shadow-sm">
+          เริ่มทดลองวงจร →
+        </a>
+      </nav>
+
+      <!-- Mobile Quick Action -->
+      <a href="#simulator" class="md:hidden btn-tactile bg-blush-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm">
+        Simulator
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-blush-200 shadow-lg p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-blush-100 text-blush-700 border border-blush-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+            <span>⚡ สไตล์พี่สอนน้อง</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-blush-500"></span>
+            <span>เข้าใจง่าย ใช้สอบได้จริง</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-800 leading-tight">
+            เรียน <span class="text-blush-700">Circuit Analysis 1</span><br class="hidden sm:block" />
+            แบบเห็นภาพจริง สนุก ไม่ง่วง
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            ยินดีต้อนรับน้องๆ สู่พื้นที่เรียนรู้ของ <strong>ELECTRIC LEARNING BY พี่ตี๋ ELECTRO</strong> 
+            รวมครบทั้ง <strong>10 บทเรียนหลัก</strong> พร้อมสูตรสำคัญอ่านทวนไว และ <strong>DC Resistive Circuit Simulator</strong> 
+            ให้ลองปรับค่าแรงดัน (V) กับความต้านทาน (R) ดูการไหลของกระแสและกราฟ I–V Curve ได้แบบสดๆ บนหน้าเว็บเลยครับ
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#lessons" class="btn-tactile bg-navy-800 hover:bg-navy-900 text-white font-semibold px-6 py-3 rounded-2xl shadow-md flex items-center gap-2">
+              <span>📚 ดูทั้ง 10 บทเรียน</span>
+            </a>
+            <a href="#simulator" class="btn-tactile bg-blush-500 hover:bg-blush-700 text-white font-semibold px-6 py-3 rounded-2xl shadow-md flex items-center gap-2">
+              <span>⚡ ทดลอง DC Simulator</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Quick Stats / Academic Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-blush-100/80 border border-blush-200 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-blush-200 pb-3">
+              <span class="font-bold text-navy-800 text-sm">ภาพรวมคอร์สเรียนนี้</span>
+              <span class="text-xs font-mono font-semibold bg-white text-blush-700 px-2.5 py-1 rounded-full border border-blush-200">FREE 100%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white rounded-xl p-4 border border-blush-200 shadow-sm text-center">
+                <div class="text-2xl sm:text-3xl font-bold text-blush-700 font-mono">10</div>
+                <div class="text-xs text-slate-600 font-medium mt-1">บทเรียน Accordion</div>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-blush-200 shadow-sm text-center">
+                <div class="text-2xl sm:text-3xl font-bold text-navy-800 font-mono">1</div>
+                <div class="text-xs text-slate-600 font-medium mt-1">Live DC Simulator</div>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-blush-200 shadow-sm text-center">
+                <div class="text-2xl sm:text-3xl font-bold text-navy-800 font-mono">I–V</div>
+                <div class="text-xs text-slate-600 font-medium mt-1">กราฟวิเคราะห์เรียลไทม์</div>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-blush-200 shadow-sm text-center">
+                <div class="text-2xl sm:text-3xl font-bold text-blush-700 font-mono">3</div>
+                <div class="text-xs text-slate-600 font-medium mt-1">ภารกิจตรวจคำตอบ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 10 Lessons (Accordion Style) -->
+  <section id="lessons" class="py-10 sm:py-14 bg-blush-100/70 border-y border-blush-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8 sm:mb-10">
+        <span class="inline-block bg-white text-blush-700 border border-blush-200 text-xs font-semibold px-3 py-1 rounded-full mb-2">
+          Course Syllabus
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy-800">
+          คลังบทเรียน <span class="text-blush-700">Circuit Analysis 1</span> (10 บท)
+        </h2>
+        <p class="text-sm text-slate-600 mt-2">
+          คลิกที่หัวข้อบทเรียนเพื่อเปิดดูคำอธิบายสั้นๆ สูตรสำคัญ และปุ่มเปิดคลิปสอนได้เลยครับ
+        </p>
+      </div>
+
+      <!-- Accordion Container -->
+      <div id="accordionContainer" class="space-y-3">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive DC Resistive Circuit Simulator (V and R only) -->
+  <section id="simulator" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="inline-block bg-blush-100 text-blush-700 border border-blush-200 text-xs font-semibold px-3 py-1 rounded-full mb-2">
+          Interactive Lab (V & R Only)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy-800">
+          DC Resistive Circuit <span class="text-blush-700">Simulator</span>
+        </h2>
+        <p class="text-sm text-slate-600 mt-2">
+          ลองปรับค่าแรงดันไฟฟ้า (V) และความต้านทาน (R) เพื่อสังเกตความเร็วของกระแสไฟฟ้าในวงจร และความชันของกราฟ I–V Curve แบบสดๆ
+        </p>
+      </div>
+
+      <!-- Simulator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Controls & Readouts Panel -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-blush-200 shadow-md p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between border-b border-blush-100 pb-3">
+              <h3 class="font-bold text-navy-800 text-base sm:text-lg">แผงควบคุมพารามิเตอร์</h3>
+              <button onclick="resetSimulator()" class="btn-tactile text-xs font-semibold text-blush-700 bg-blush-50 hover:bg-blush-100 border border-blush-200 px-3 py-1.5 rounded-lg cursor-pointer">
+                รีเซ็ตค่าเริ่มต้น
+              </button>
+            </div>
+
+            <!-- Voltage Slider (V) -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <label for="voltageSlider" class="text-sm font-semibold text-navy-800">
+                  แรงดันแหล่งจ่าย (Voltage, <span class="font-mono text-blush-700">V</span>)
+                </label>
+                <span id="voltageBadge" class="font-mono font-bold text-base bg-blush-50 text-blush-700 border border-blush-200 px-3 py-0.5 rounded-lg">
+                  12 V
+                </span>
+              </div>
+              <input type="range" id="voltageSlider" class="rose-slider" min="1" max="30" step="1" value="12" oninput="updateSimulator()">
+              <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                <span>1 V</span>
+                <span>15 V</span>
+                <span>30 V</span>
+              </div>
+            </div>
+
+            <!-- Resistance Slider (R) -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <label for="resistanceSlider" class="text-sm font-semibold text-navy-800">
+                  ความต้านทาน (Resistance, <span class="font-mono text-navy-800">R</span>)
+                </label>
+                <span id="resistanceBadge" class="font-mono font-bold text-base bg-slate-100 text-navy-800 border border-slate-200 px-3 py-0.5 rounded-lg">
+                  100 Ω
+                </span>
+              </div>
+              <input type="range" id="resistanceSlider" class="rose-slider" min="10" max="1000" step="10" value="100" oninput="updateSimulator()">
+              <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                <span>10 Ω</span>
+                <span>500 Ω</span>
+                <span>1000 Ω</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-time Readouts -->
+          <div class="space-y-3 pt-2">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-blush-50 border border-blush-200 rounded-2xl p-3.5 text-center">
+                <div class="text-xs font-medium text-slate-600 mb-1">กระแสไฟฟ้า (I)</div>
+                <div id="currentMaReadout" class="font-mono text-xl sm:text-2xl font-bold text-blush-700">120.0 mA</div>
+                <div id="currentAReadout" class="font-mono text-xs text-slate-500 mt-0.5">0.120 A</div>
+              </div>
+              <div class="bg-slate-50 border border-blush-200 rounded-2xl p-3.5 text-center">
+                <div class="text-xs font-medium text-slate-600 mb-1">กำลังไฟฟ้า (P)</div>
+                <div id="powerWReadout" class="font-mono text-xl sm:text-2xl font-bold text-navy-800">1.44 W</div>
+                <div id="powerMwReadout" class="font-mono text-xs text-slate-500 mt-0.5">1440 mW</div>
+              </div>
+            </div>
+
+            <!-- Ohm's Law Breakdown -->
+            <div class="bg-navy-800 text-white rounded-2xl p-4 font-mono text-xs sm:text-sm space-y-1.5 shadow-inner">
+              <div class="text-blush-300 font-sans font-semibold text-xs mb-1">สูตรกฎของโอห์ม (แบบเรียลไทม์):</div>
+              <div id="ohmBreakdown">I = V / R = 12 / 100 = 0.120 A (120.0 mA)</div>
+              <div id="powerBreakdown" class="text-slate-300">P = V × I = 12 × 0.120 = 1.44 W</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visuals: Animated SVG Circuit + I-V Curve Canvas -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          
+          <!-- Live Animated SVG Circuit -->
+          <div class="bg-white rounded-3xl border border-blush-200 shadow-md p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-navy-800 text-base">แผนภาพวงจรไฟฟ้า (Animated DC Loop)</h3>
+                <p class="text-xs text-slate-500">ความเร็วของเม็ดกระแสสีชมพูแปรผันตรงกับค่ากระแส I</p>
+              </div>
+              <span class="text-xs font-mono font-semibold bg-blush-100 text-blush-700 px-2.5 py-1 rounded-full">
+                Single Loop V–R
+              </span>
+            </div>
+
+            <div class="w-full bg-blush-50/70 border border-blush-200 rounded-2xl p-3 flex items-center justify-center">
+              <svg id="circuitSvg" viewBox="0 0 560 220" class="w-full max-w-[560px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                <!-- Loop Wire Path -->
+                <rect x="90" y="45" width="380" height="130" rx="18" fill="none" stroke="#1E293B" stroke-width="4.5"/>
+
+                <!-- Voltage Source (Left side) -->
+                <g transform="translate(90, 110)">
+                  <circle cx="0" cy="0" r="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+                  <text x="0" y="-6" text-anchor="middle" fill="#BE185D" font-family="JetBrains Mono" font-size="16" font-weight="700">+</text>
+                  <text x="0" y="16" text-anchor="middle" fill="#1E293B" font-family="JetBrains Mono" font-size="18" font-weight="700">−</text>
+                  <text id="svgVoltageLabel" x="-42" y="5" text-anchor="end" fill="#BE185D" font-family="JetBrains Mono" font-size="14" font-weight="700">12V</text>
+                </g>
+
+                <!-- Resistor (Right side - vertical zigzag) -->
+                <g transform="translate(470, 110)">
+                  <rect x="-18" y="-38" width="36" height="76" rx="8" fill="#FFF1F5"/>
+                  <path d="M0 -40 L0 -30 L-12 -22 L12 -10 L-12 2 L12 14 L-12 26 L0 32 L0 40" fill="none" stroke="#BE185D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text id="svgResistanceLabel" x="28" y="5" text-anchor="start" fill="#1E293B" font-family="JetBrains Mono" font-size="14" font-weight="700">100Ω</text>
+                </g>
+
+                <!-- Current Direction Arrow Label (Top) -->
+                <g transform="translate(280, 30)">
+                  <rect x="-58" y="-13" width="116" height="24" rx="12" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="1.5"/>
+                  <text id="svgCurrentLabel" x="0" y="3" text-anchor="middle" fill="#BE185D" font-family="JetBrains Mono" font-size="12" font-weight="700">I = 120.0 mA →</text>
+                </g>
+
+                <!-- Ground/Reference Label (Bottom) -->
+                <text x="280" y="198" text-anchor="middle" fill="#64748B" font-family="Prompt" font-size="11" font-weight="500">กระแสไหลจากขั้วบวก (+) ผ่าน R กลับเข้าขั้วลบ (−)</text>
+
+                <!-- Animated Current Particles Container -->
+                <g id="currentParticles"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Real-time I-V Curve Canvas -->
+          <div class="bg-white rounded-3xl border border-blush-200 shadow-md p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-navy-800 text-base">กราฟ I–V Curve (ความสัมพันธ์เชิงเส้น)</h3>
+                <p class="text-xs text-slate-500">ความชันของเส้นตรง = 1 / R (ยิ่งความต้านทานน้อย กราฟยิ่งชัน)</p>
+              </div>
+              <span id="slopeBadge" class="text-xs font-mono font-semibold bg-slate-100 text-navy-800 border border-slate-200 px-2.5 py-1 rounded-full">
+                Slope: 10.0 mA/V
+              </span>
+            </div>
+
+            <div class="w-full h-[210px] sm:h-[230px] relative">
+              <canvas id="ivCanvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3 Interactive Missions / Quiz Challenges -->
+      <div id="missions" class="bg-white rounded-3xl border border-blush-200 shadow-md p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-blush-100 pb-4 mb-5">
+          <div>
+            <h3 class="font-bold text-navy-800 text-lg sm:text-xl">🎯 ภารกิจฝึกทักษะ (3 ข้อ)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">ปรับค่าใน Simulator ด้านบนหรือคำนวณเพื่อตอบคำถามให้ถูกต้อง</p>
+          </div>
+          <div class="bg-blush-100 border border-blush-200 text-blush-700 font-bold text-sm px-4 py-1.5 rounded-full font-mono">
+            คะแนน: <span id="missionScore">0</span> / 300
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="missionsGrid">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Clean Footer -->
+  <footer class="bg-navy-800 text-slate-200 border-t-4 border-blush-500 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-bold text-white text-base tracking-wide">
+          ELECTRIC LEARNING <span class="text-blush-300">BY พี่ตี๋ ELECTRO</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1">
+          สื่อการเรียนรู้วิชา Circuit Analysis 1 เพื่อน้องๆ สายช่างและวิศวกรรมไฟฟ้า
+        </p>
+      </div>
+      <div class="text-xs text-slate-400">
+        © 2026 ELECTRIC LEARNING BY พี่ตี๋ ELECTRO • Built with ♥ & Soft Pink Theme
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Message Box (No alert()) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-xs bg-navy-800 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-blush-400"></div>
+
+  <script>
+    // ==========================================
+    // 1. 10 Lessons Data (Circuit Analysis 1)
+    // ==========================================
+    const lessonsData = [
+      {
+        num: 1,
+        title: "พื้นฐานไฟฟ้าและหน่วยวัด",
+        desc: "ทำความเข้าใจปริมาณทางไฟฟ้าหลัก ได้แก่ ประจุ (Charge), กระแสไฟฟ้า (Current), แรงดันไฟฟ้า (Voltage) และกำลังไฟฟ้า (Power) พร้อมคำนำหน้าหน่วย SI (m, k, M)",
+        formula: "I = Q / t  |  V = W / Q  |  P = V × I",
+        tag: "Basic Concepts"
+      },
+      {
+        num: 2,
+        title: "กฎของโอห์ม (Ohm's Law)",
+        desc: "หัวใจสำคัญของวงจรไฟฟ้า แสดงความสัมพันธ์ระหว่างแรงดัน กระแส และความต้านทาน โดยสามารถลองเลื่อนปรับค่าใน DC Simulator ด้านล่างเพื่อเห็นภาพจริงได้เลย",
+        formula: "V = I × R  |  I = V / R  |  R = V / I",
+        tag: "Core Law"
+      },
+      {
+        num: 3,
+        title: "วงจรอนุกรมและขนาน",
+        desc: "เทคนิคการยุบตัวต้านทาน (Equivalent Resistance) แบบต่ออนุกรม (Series) และขนาน (Parallel) เพื่อทำให้ง่ายต่อการวิเคราะห์วงจรซับซ้อน",
+        formula: "R_s = R1 + R2  |  1/R_p = 1/R1 + 1/R2",
+        tag: "Simplification"
+      },
+      {
+        num: 4,
+        title: "KVL และ KCL",
+        desc: "กฎของเคอร์ชอฟฟ์สำหรับแรงดัน (Kirchhoff's Voltage Law) และกระแส (Kirchhoff's Current Law) ใช้ตั้งสมการในลูปปิดและจุดเชื่อมต่อโหนด",
+        formula: "∑V_loop = 0  |  ∑I_in = ∑I_out",
+        tag: "Kirchhoff's Laws"
+      },
+      {
+        num: 5,
+        title: "ตัวแบ่งแรงดันและกระแส",
+        desc: "สูตรลัดยอดนิยมที่ใช้คำนวณแรงดันตกคร่อมตัวต้านทานในวงจรอนุกรม (Voltage Divider) และกระแสที่ไหลแยกในวงจรขนาน (Current Divider)",
+        formula: "Vx = V_s · (Rx / R_eq)  |  Ix = I_s · (R_other / R_sum)",
+        tag: "Shortcut"
+      },
+      {
+        num: 6,
+        title: "Nodal Analysis",
+        desc: "วิธีการวิเคราะห์วงจรโดยกำหนดจุดอ้างอิง (Reference Node / Ground) แล้วใช้ KCL หาแรงดันไฟฟ้าที่แต่ละโหนดอย่างเป็นระบบ",
+        formula: "∑((V_node - V_neighbor) / R) = I_in",
+        tag: "Systematic"
+      },
+      {
+        num: 7,
+        title: "Mesh Analysis",
+        desc: "วิธีการวิเคราะห์วงจรโดยกำหนดกระแสสมมติในแต่ละลูปปิด (Mesh Current) แล้วใช้ KVL ตั้งสมการแก้หากระแสได้อย่างแม่นยำ",
+        formula: "∑(I_mesh · R) = ∑V_source",
+        tag: "Systematic"
+      },
+      {
+        num: 8,
+        title: "ทฤษฎีการซ้อนทับ (Superposition)",
+        desc: "เทคนิควิเคราะห์วงจรที่มีแหล่งจ่ายหลายตัว โดยพิจารณาทีละแหล่งจ่ายแล้วนำผลลัพธ์มารวมกัน (ปิดแหล่งดันด้วย Short Circuit, ปิดแหล่งกระแสด้วย Open Circuit)",
+        formula: "I_total = I_1 + I_2 + ... + I_n",
+        tag: "Theorem"
+      },
+      {
+        num: 9,
+        title: "ทฤษฎีเทเวนินและนอร์ตัน",
+        desc: "การยุบวงจรเชิงเส้นขนาดใหญ่ให้เหลือเพียงแหล่งจ่ายเดียวกับตัวต้านทานตัวเดียว เพื่อให้ง่ายต่อการวิเคราะห์โหลด (Load) ที่เปลี่ยนค่าบ่อยๆ",
+        formula: "V_th = I_N × R_th  |  R_th = R_N",
+        tag: "Theorem"
+      },
+      {
+        num: 10,
+        title: "พื้นฐานสัญญาณ AC และกำลังไฟฟ้า",
+        desc: "รู้จักคลื่น Sine Wave, ค่า RMS (Vrms), ค่ายอดคลื่น (Vp), ความถี่ (f), คาบเวลา (T) และการประยุกต์ใช้งานในระบบไฟฟ้ากระแสสลับเบื้องต้น",
+        formula: "V_rms = V_p / √2  |  T = 1 / f",
+        tag: "AC Intro"
+      }
+    ];
+
+    function renderLessons() {
+      const container = document.getElementById('accordionContainer');
+      container.innerHTML = lessonsData.map((lesson, idx) => `
+        <div class="accordion-item bg-white rounded-2xl border border-blush-200 shadow-sm overflow-hidden ${idx === 0 ? 'open' : ''}" id="acc_${lesson.num}">
+          <button onclick="toggleAccordion(${lesson.num})" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-blush-50/60 transition cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <span class="w-9 h-9 rounded-xl bg-navy-800 text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">
+                ${lesson.num}
+              </span>
+              <div>
+                <div class="font-bold text-navy-800 text-sm sm:text-base">${lesson.title}</div>
+                <span class="text-[11px] font-medium text-blush-700">${lesson.tag}</span>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-blush-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-5 pt-1 border-t border-blush-100 space-y-3">
+                <p class="text-sm text-slate-600 leading-relaxed">${lesson.desc}</p>
+                <div class="bg-blush-50 border border-blush-200 rounded-xl px-4 py-2.5 font-mono text-xs sm:text-sm font-semibold text-navy-800">
+                  สูตรสำคัญ: <span class="text-blush-700">${lesson.formula}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button onclick="showToast('กำลังเตรียมคลิปสอนบทที่ ${lesson.num}: ${lesson.title} เร็วๆ นี้ครับ!')" class="btn-tactile inline-flex items-center gap-1.5 bg-blush-500 hover:bg-blush-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm cursor-pointer">
+                    <span>▶ ดูคลิปสอนบทที่ ${lesson.num}</span>
+                  </button>
+                  <a href="#simulator" class="btn-tactile inline-flex items-center gap-1.5 bg-white hover:bg-blush-50 text-navy-800 border border-blush-200 text-xs font-semibold px-4 py-2 rounded-xl">
+                    <span>⚡ ทดลองใน Simulator</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(num) {
+      const item = document.getElementById(`acc_${num}`);
+      item.classList.toggle('open');
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    // ==========================================
+    // 2. DC Resistive Circuit Simulator State
+    // ==========================================
+    let simState = {
+      V: 12,
+      R: 100,
+      I: 0.12,     // in A
+      P: 1.44,     // in W
+      particleOffset: 0
+    };
+
+    function updateSimulator() {
+      const V = parseFloat(document.getElementById('voltageSlider').value);
+      const R = parseFloat(document.getElementById('resistanceSlider').value);
+      const I = V / R;         // Amps
+      const I_mA = I * 1000;   // mA
+      const P = V * I;         // Watts
+      const P_mW = P * 1000;   // mW
+
+      simState.V = V;
+      simState.R = R;
+      simState.I = I;
+      simState.P = P;
+
+      // Update badges & readouts
+      document.getElementById('voltageBadge').textContent = `${V} V`;
+      document.getElementById('resistanceBadge').textContent = `${R} Ω`;
+      document.getElementById('currentMaReadout').textContent = `${I_mA.toFixed(1)} mA`;
+      document.getElementById('currentAReadout').textContent = `${I.toFixed(3)} A`;
+      document.getElementById('powerWReadout').textContent = `${P.toFixed(2)} W`;
+      document.getElementById('powerMwReadout').textContent = `${P_mW.toFixed(0)} mW`;
+
+      // Update formula breakdown
+      document.getElementById('ohmBreakdown').textContent =
+        `I = V / R = ${V} / ${R} = ${I.toFixed(3)} A (${I_mA.toFixed(1)} mA)`;
+      document.getElementById('powerBreakdown').textContent =
+        `P = V × I = ${V} × ${I.toFixed(3)} = ${P.toFixed(2)} W`;
+
+      // Update SVG labels
+      document.getElementById('svgVoltageLabel').textContent = `${V}V`;
+      document.getElementById('svgResistanceLabel').textContent = `${R}Ω`;
+      document.getElementById('svgCurrentLabel').textContent = `I = ${I_mA.toFixed(1)} mA →`;
+
+      // Update Slope badge
+      const slopeMaPerV = 1000 / R;
+      document.getElementById('slopeBadge').textContent = `Slope: ${slopeMaPerV.toFixed(2)} mA/V`;
+
+      // Redraw I-V Curve
+      drawIVCurve();
+    }
+
+    function resetSimulator() {
+      document.getElementById('voltageSlider').value = 12;
+      document.getElementById('resistanceSlider').value = 100;
+      updateSimulator();
+    }
+
+    // ==========================================
+    // 3. Animated Current Particles on SVG Loop
+    // ==========================================
+    // Path follows rectangle: (90,45) -> (470,45) -> (470,175) -> (90,175) -> back
+    const LOOP_W = 380;
+    const LOOP_H = 130;
+    const LOOP_PERIMETER = 2 * (LOOP_W + LOOP_H);
+    const NUM_PARTICLES = 10;
+
+    function getPointOnLoop(dist) {
+      let d = ((dist % LOOP_PERIMETER) + LOOP_PERIMETER) % LOOP_PERIMETER;
+      if (d < LOOP_W) {
+        return { x: 90 + d, y: 45 }; // Top edge (left to right)
+      }
+      d -= LOOP_W;
+      if (d < LOOP_H) {
+        return { x: 470, y: 45 + d }; // Right edge (top to bottom)
+      }
+      d -= LOOP_H;
+      if (d < LOOP_W) {
+        return { x: 470 - d, y: 175 }; // Bottom edge (right to left)
+      }
+      d -= LOOP_W;
+      return { x: 90, y: 175 - d }; // Left edge (bottom to top)
+    }
+
+    function animateParticles() {
+      const container = document.getElementById('currentParticles');
+      if (container) {
+        // Speed proportional to current I (clamped nicely for smooth visuals)
+        const speed = Math.min(4.2, Math.max(0.25, simState.I * 8.5));
+        simState.particleOffset += speed;
+
+        let html = '';
+        for (let i = 0; i < NUM_PARTICLES; i++) {
+          const dist = simState.particleOffset + (i * LOOP_PERIMETER) / NUM_PARTICLES;
+          const pt = getPointOnLoop(dist);
+          html += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="#EC4899" stroke="#FFFFFF" stroke-width="1.5"/>`;
+        }
+        container.innerHTML = html;
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    // ==========================================
+    // 4. HTML5 Canvas I–V Curve
+    // ==========================================
+    const ivCanvas = document.getElementById('ivCanvas');
+    const ivCtx = ivCanvas.getContext('2d');
+
+    function resizeIVCanvas() {
+      const rect = ivCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      ivCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      ivCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ivCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawIVCurve();
+    }
+
+    window.addEventListener('resize', resizeIVCanvas);
+
+    function drawIVCurve() {
+      const w = ivCanvas.parentElement.clientWidth;
+      const h = ivCanvas.parentElement.clientHeight;
+      if (!w || !h) return;
+
+      ivCtx.clearRect(0, 0, w, h);
+
+      const pad = { top: 20, right: 24, bottom: 34, left: 48 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      const maxV = 30;
+      const currentAtMaxV_mA = (maxV / simState.R) * 1000;
+      const maxI_mA = Math.max(100, Math.ceil(currentAtMaxV_mA / 50) * 50);
+
+      // Soft blush background grid
+      ivCtx.strokeStyle = '#FCE7F3';
+      ivCtx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = pad.top + (plotH / 5) * i;
+        ivCtx.beginPath();
+        ivCtx.moveTo(pad.left, y);
+        ivCtx.lineTo(w - pad.right, y);
+        ivCtx.stroke();
+
+        const x = pad.left + (plotW / 6) * i;
+        ivCtx.beginPath();
+        ivCtx.moveTo(x, pad.top);
+        ivCtx.lineTo(x, h - pad.bottom);
+        ivCtx.stroke();
+      }
+
+      // Deep Navy Axes
+      ivCtx.strokeStyle = '#1E293B';
+      ivCtx.lineWidth = 2;
+      ivCtx.beginPath();
+      ivCtx.moveTo(pad.left, pad.top);
+      ivCtx.lineTo(pad.left, h - pad.bottom);
+      ivCtx.lineTo(w - pad.right, h - pad.bottom);
+      ivCtx.stroke();
+
+      // Axis Labels
+      ivCtx.fillStyle = '#1E293B';
+      ivCtx.font = '600 11px JetBrains Mono, monospace';
+      ivCtx.textAlign = 'center';
+      for (let v = 0; v <= 30; v += 5) {
+        const x = pad.left + (v / maxV) * plotW;
+        ivCtx.fillText(`${v}V`, x, h - 12);
+      }
+
+      ivCtx.textAlign = 'right';
+      for (let i = 0; i <= 2; i++) {
+        const val = (maxI_mA / 2) * i;
+        const y = h - pad.bottom - (val / maxI_mA) * plotH;
+        ivCtx.fillText(`${Math.round(val)}`, pad.left - 8, y + 4);
+      }
+      ivCtx.textAlign = 'left';
+      ivCtx.fillStyle = '#BE185D';
+      ivCtx.fillText('I (mA)', pad.left + 6, pad.top + 10);
+
+      // Linear I-V Curve (Rose Pink)
+      const endX = w - pad.right;
+      const endY = h - pad.bottom - (currentAtMaxV_mA / maxI_mA) * plotH;
+      ivCtx.strokeStyle = '#EC4899';
+      ivCtx.lineWidth = 3;
+      ivCtx.beginPath();
+      ivCtx.moveTo(pad.left, h - pad.bottom);
+      ivCtx.lineTo(endX, Math.max(pad.top, endY));
+      ivCtx.stroke();
+
+      // Active Operating Point (V, I)
+      const ptX = pad.left + (simState.V / maxV) * plotW;
+      const ptI_mA = simState.I * 1000;
+      const ptY = h - pad.bottom - (ptI_mA / maxI_mA) * plotH;
+
+      // Dashed guide lines
+      ivCtx.setLineDash([4, 4]);
+      ivCtx.strokeStyle = '#BE185D';
+      ivCtx.lineWidth = 1.2;
+      ivCtx.beginPath();
+      ivCtx.moveTo(ptX, h - pad.bottom);
+      ivCtx.lineTo(ptX, ptY);
+      ivCtx.lineTo(pad.left, ptY);
+      ivCtx.stroke();
+      ivCtx.setLineDash([]);
+
+      // Active dot
+      ivCtx.beginPath();
+      ivCtx.arc(ptX, ptY, 7, 0, Math.PI * 2);
+      ivCtx.fillStyle = '#BE185D';
+      ivCtx.fill();
+      ivCtx.lineWidth = 2.5;
+      ivCtx.strokeStyle = '#FFFFFF';
+      ivCtx.stroke();
+
+      // Point label
+      const labelX = ptX > w - 120 ? ptX - 10 : ptX + 10;
+      ivCtx.textAlign = ptX > w - 120 ? 'right' : 'left';
+      ivCtx.fillStyle = '#1E293B';
+      ivCtx.font = '700 11px JetBrains Mono, monospace';
+      ivCtx.fillText(`(${simState.V}V, ${ptI_mA.toFixed(1)}mA)`, labelX, Math.max(pad.top + 14, ptY - 10));
+    }
+
+    // ==========================================
+    // 5. 3 Interactive Missions
+    // ==========================================
+    const missionsState = {
+      score: 0,
+      solved: new Set()
+    };
+
+    const missions = [
+      {
+        id: 1,
+        title: "ภารกิจที่ 1: ปรับกระแสให้ได้ 200 mA",
+        desc: "ลองเลื่อนสไลเดอร์ V และ R ด้านบนให้กระแสไฟฟ้า (I) มีค่าเท่ากับ 200.0 mA (เช่น V=20V, R=100Ω) แล้วกดตรวจภารกิจ",
+        hint: "ใช้สูตร R = V / I เช่น ตั้ง V = 20V และ R = 100Ω จะได้ 20/100 = 0.2A (200 mA)",
+        type: "simulator",
+        check: () => {
+          const i_mA = simState.I * 1000;
+          if (Math.abs(i_mA - 200) <= 2) {
+            return { ok: true, msg: `ยอดเยี่ยม! ตอนนี้ได้กระแส ${i_mA.toFixed(1)} mA ตรงเป้าหมายครับ` };
+          }
+          return { ok: false, msg: `ตอนนี้กระแสยังอยู่ที่ ${i_mA.toFixed(1)} mA ปรับให้ใกล้ 200 mA อีกนิดนะครับ` };
+        }
+      },
+      {
+        id: 2,
+        title: "ภารกิจที่ 2: คำนวณหาความต้านทาน (R)",
+        desc: "หากแหล่งจ่ายไฟ V = 15V และต้องการกระแส I = 50 mA (0.05 A) ต้องใช้ตัวต้านทานกี่โอห์ม (Ω)?",
+        hint: "ใช้สูตร R = V / I = 15 / 0.05",
+        type: "input",
+        placeholder: "กรอกค่า R (Ω)",
+        check: (val) => {
+          const num = parseFloat(val);
+          if (!isNaN(num) && Math.abs(num - 300) <= 1) {
+            return { ok: true, msg: "ถูกต้องครับ! R = 15 / 0.05 = 300 Ω" };
+          }
+          return { ok: false, msg: "ยังไม่ตรงครับ ลองคำนวณ 15 ÷ 0.05 อีกครั้งนะครับ" };
+        }
+      },
+      {
+        id: 3,
+        title: "ภารกิจที่ 3: ตรวจสอบกำลังไฟฟ้า (P)",
+        desc: "ที่ค่า V = 10V และ R = 50Ω ตัวต้านทานจะสูญเสียกำลังไฟฟ้า (Power Dissipation) กี่วัตต์ (W)?",
+        hint: "หากระแส I = 10 / 50 = 0.2 A แล้วใช้สูตร P = V × I = 10 × 0.2",
+        type: "input",
+        placeholder: "กรอกค่า P (W)",
+        check: (val) => {
+          const num = parseFloat(val);
+          if (!isNaN(num) && Math.abs(num - 2) <= 0.1) {
+            return { ok: true, msg: "เก่งมากครับ! P = V² / R = 100 / 50 = 2 W" };
+          }
+          return { ok: false, msg: "ยังไม่ถูกต้องครับ ลองเช็กสูตร P = V² / R ดูนะครับ" };
+        }
+      }
+    ];
+
+    function renderMissions() {
+      const grid = document.getElementById('missionsGrid');
+      grid.innerHTML = missions.map(m => `
+        <div class="bg-blush-50/70 rounded-2xl border border-blush-200 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-blush-700 bg-white border border-blush-200 px-2.5 py-0.5 rounded-full">
+                ข้อ ${m.id}
+              </span>
+              <span id="mStatus_${m.id}" class="text-[11px] font-semibold text-slate-400">ยังไม่ผ่าน</span>
+            </div>
+            <h4 class="font-bold text-navy-800 text-sm">${m.title}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${m.desc}</p>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            ${m.type === 'input' ? `
+              <input type="number" step="any" id="mInput_${m.id}" placeholder="${m.placeholder}"
+                class="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-blush-200 focus:border-blush-500 outline-none bg-white text-navy-800">
+            ` : ''}
+            <div class="flex items-center gap-2">
+              <button onclick="checkMission(${m.id})" class="btn-tactile flex-1 bg-navy-800 hover:bg-blush-700 text-white text-xs font-semibold py-2 rounded-xl cursor-pointer">
+                ตรวจคำตอบ
+              </button>
+              <button onclick="toggleMissionHint(${m.id})" class="btn-tactile bg-white hover:bg-blush-100 text-navy-800 border border-blush-200 text-xs font-semibold px-3 py-2 rounded-xl cursor-pointer">
+                คำใบ้
+              </button>
+            </div>
+            <div id="mHint_${m.id}" class="hidden text-[11px] bg-white border border-blush-200 text-slate-600 rounded-xl p-2">
+              💡 ${m.hint}
+            </div>
+            <div id="mFeedback_${m.id}" class="hidden text-[11px] rounded-xl p-2 font-medium"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleMissionHint(id) {
+      document.getElementById(`mHint_${id}`).classList.toggle('hidden');
+    }
+
+    function checkMission(id) {
+      const m = missions.find(x => x.id === id);
+      const val = m.type === 'input' ? document.getElementById(`mInput_${id}`).value : null;
+      const res = m.check(val);
+      const fb = document.getElementById(`mFeedback_${id}`);
+      const status = document.getElementById(`mStatus_${id}`);
+
+      fb.classList.remove('hidden');
+      if (res.ok) {
+        fb.className = 'text-[11px] rounded-xl p-2 font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+        fb.textContent = '✅ ' + res.msg;
+        status.textContent = 'ผ่านแล้ว ✓';
+        status.className = 'text-[11px] font-bold text-emerald-600';
+        if (!missionsState.solved.has(id)) {
+          missionsState.solved.add(id);
+          missionsState.score += 100;
+          document.getElementById('missionScore').textContent = missionsState.score;
+        }
+      } else {
+        fb.className = 'text-[11px] rounded-xl p-2 font-medium bg-rose-50 border border-rose-200 text-rose-800';
+        fb.textContent = '❌ ' + res.msg;
+      }
+    }
+
+    // Initialize everything on load
+    window.onload = function () {
+      renderLessons();
+      renderMissions();
+      resizeIVCanvas();
+      updateSimulator();
+      animateParticles();
+    };
+  </script>
+</body>
+</html>
